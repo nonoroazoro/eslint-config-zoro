@@ -1,5 +1,26 @@
 # Changelog
 
+## [9.4.0] - 2026-12-29
+
+### Added
+
+- `@stylistic/list-style` and `@stylistic/jsx-shorthand-boolean` rules.
+- `@typescript-eslint/no-unsafe-class-instance-assignment`, `@typescript-eslint/no-unsafe-never`, `@typescript-eslint/no-unsafe-operand`, `@typescript-eslint/no-unused-destructure-type-properties`, and `@typescript-eslint/restrict-comparison-operands` rules.
+
+### Changed
+
+- Migrate development toolchain from pnpm and Node.js to Bun.
+- Switch license from MIT to `MITNC-1.1`.
+- Upgrade `@stylistic/eslint-plugin` to v6.1.2, `eslint-plugin-perfectionist` to v5.14.0, `@typescript-eslint` to v8.79.0, `eslint-plugin-n` to v18.6.0, and `globals` to v17.15.1, updating peer dependency ranges accordingly.
+- Keep TypeScript at v6.0.3 and ESLint at v9.39.5 for plugin compatibility.
+- Delegate JSX boolean attribute shorthand check from `react/jsx-boolean-value` to `@stylistic/jsx-shorthand-boolean`.
+- Simplify `@stylistic/type-annotation-spacing` options for Stylistic v6.
+- Load React Stylistic and Perfectionist plugins lazily on demand.
+
+### Removed
+
+- Deprecated Stylistic bracket, paren, and curly rules replaced by `@stylistic/list-style`.
+
 ## [9.3.1] - 2026-09-21
 
 ### Changed
