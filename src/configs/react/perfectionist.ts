@@ -1,8 +1,6 @@
-import plugin from "eslint-plugin-perfectionist";
-
 import { GLOB_JSX, GLOB_TSX } from "../../globs";
 
-import type { Config } from "../../types/Config";
+import type { Config } from "../../types";
 
 /**
  * See https://perfectionist.dev/rules
@@ -10,9 +8,6 @@ import type { Config } from "../../types/Config";
 export const PERFECTIONIST: Config = {
     files: [GLOB_JSX, GLOB_TSX],
     name: "zoro/react/perfectionist",
-    plugins: {
-        "perfectionist": plugin
-    },
     rules: {
         "perfectionist/sort-jsx-props": "error"
     }

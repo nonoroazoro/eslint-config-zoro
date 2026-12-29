@@ -24,7 +24,10 @@ export const REACT: Config = {
         "react/function-component-definition": "off",
         "react/hook-use-state": "error",
         "react/iframe-missing-sandbox": "error",
-        "react/jsx-boolean-value": ["error", "never"],
+
+        // Checked by @stylistic/jsx-shorthand-boolean
+        "react/jsx-boolean-value": "off",
+
         "react/jsx-filename-extension": ["error", { "extensions": [".jsx", ".tsx"] }],
         "react/jsx-fragments": "off",
         "react/jsx-handler-names": "off",

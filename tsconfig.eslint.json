@@ -3,7 +3,10 @@
     "compilerOptions": {
         "rootDir": ".",
         "allowJs": true,
-        "noEmit": true
+        "noEmit": true,
+        "types": [
+            "bun"
+        ]
     },
     "include": [
         "eslint.config.mjs",

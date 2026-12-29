@@ -9,7 +9,7 @@
         "module.sortImportDeclarations": "maintain",
         "nextControlFlowPosition": "nextLine",
         "quoteStyle": "preferDouble",
-        "semiColons": "always",
+        "semicolons": "always",
         "singleBodyPosition": "nextLine",
         "trailingCommas": "never"
     },
@@ -23,9 +23,9 @@
         "**/node_modules"
     ],
     "plugins": [
-        "https://plugins.dprint.dev/g-plane/markup_fmt-v0.27.0.wasm",
-        "https://plugins.dprint.dev/json-0.21.3.wasm",
-        "https://plugins.dprint.dev/markdown-0.21.1.wasm",
-        "https://plugins.dprint.dev/typescript-0.95.15.wasm"
+        "https://plugins.dprint.dev/g-plane/markup_fmt-v0.28.0.wasm",
+        "https://plugins.dprint.dev/json-0.28.3.wasm",
+        "https://plugins.dprint.dev/markdown-0.31.1.wasm",
+        "https://plugins.dprint.dev/typescript-0.104.2.wasm"
     ]
 }

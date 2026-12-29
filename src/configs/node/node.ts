@@ -51,6 +51,7 @@ export const NODE: Config = {
         "n/prefer-process-get-builtin-module": "off",
         "n/prefer-promises/dns": "error",
         "n/prefer-promises/fs": "error",
-        "n/process-exit-as-throw": "error"
+        "n/process-exit-as-throw": "error",
+        "n/require-child-process-timeout": "off"
     }
 };

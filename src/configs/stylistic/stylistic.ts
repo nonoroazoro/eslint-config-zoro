@@ -9,9 +9,6 @@ export const STYLISTIC: Config = {
     files: [GLOB_ALL],
     name: "zoro/stylistic",
     rules: {
-        "@stylistic/array-bracket-newline": ["error", "consistent"],
-        "@stylistic/array-bracket-spacing": ["error", "never"],
-        "@stylistic/array-element-newline": ["error", "consistent"],
         "@stylistic/arrow-parens": ["error", "as-needed"],
         "@stylistic/arrow-spacing": "error",
         "@stylistic/block-spacing": ["error", "always"],
@@ -23,9 +20,7 @@ export const STYLISTIC: Config = {
         "@stylistic/curly-newline": ["error", { "consistent": true, "multiline": true }],
         "@stylistic/dot-location": ["error", "property"],
         "@stylistic/eol-last": "error",
-        "@stylistic/function-call-argument-newline": ["error", "consistent"],
         "@stylistic/function-call-spacing": ["error", "never"],
-        "@stylistic/function-paren-newline": ["error", "consistent"],
         "@stylistic/generator-star-spacing": [
             "error",
             {
@@ -67,10 +62,7 @@ export const STYLISTIC: Config = {
             }
         ],
         "@stylistic/lines-between-class-members": ["error", "always", { "exceptAfterSingleLine": true }],
-
-        // Experimental
-        // "@stylistic/exp-list-style": "off",
-
+        "@stylistic/list-style": "error",
         "@stylistic/max-len": "off",
         "@stylistic/max-statements-per-line": "error",
         "@stylistic/member-delimiter-style": ["error", { "singleline": { "requireLast": true } }],
@@ -90,9 +82,6 @@ export const STYLISTIC: Config = {
         "@stylistic/no-trailing-spaces": "error",
         "@stylistic/no-whitespace-before-property": "error",
         "@stylistic/nonblock-statement-body-position": ["error", "below"],
-        "@stylistic/object-curly-newline": ["error", { "consistent": true, "multiline": true }],
-        "@stylistic/object-curly-spacing": ["error", "always"],
-        "@stylistic/object-property-newline": ["error", { "allowAllPropertiesOnSameLine": true }],
         "@stylistic/one-var-declaration-per-line": ["error", "always"],
         "@stylistic/operator-linebreak": ["error", "before", { "overrides": { "=": "after" } }],
         "@stylistic/padded-blocks": ["error", "never"],
@@ -131,19 +120,7 @@ export const STYLISTIC: Config = {
         "@stylistic/switch-colon-spacing": "error",
         "@stylistic/template-curly-spacing": "error",
         "@stylistic/template-tag-spacing": ["error", "never"],
-        "@stylistic/type-annotation-spacing": [
-            "error",
-            {
-                "after": true,
-                "before": true,
-                "overrides": {
-                    "colon": {
-                        "after": true,
-                        "before": false
-                    }
-                }
-            }
-        ],
+        "@stylistic/type-annotation-spacing": "error",
         "@stylistic/type-generic-spacing": "error",
         "@stylistic/type-named-tuple-spacing": "error",
         "@stylistic/wrap-iife": "error",

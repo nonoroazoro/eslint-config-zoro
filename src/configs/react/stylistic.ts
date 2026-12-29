@@ -1,8 +1,6 @@
-import plugin from "@stylistic/eslint-plugin";
-
 import { GLOB_JSX, GLOB_TSX } from "../../globs";
 
-import type { Config } from "../../types/Config";
+import type { Config } from "../../types";
 
 /**
  * See https://eslint.style/rules
@@ -10,9 +8,6 @@ import type { Config } from "../../types/Config";
 export const STYLISTIC: Config = {
     files: [GLOB_JSX, GLOB_TSX],
     name: "zoro/react/stylistic",
-    plugins: {
-        "@stylistic": plugin
-    },
     rules: {
         "@stylistic/jsx-child-element-spacing": "off",
         "@stylistic/jsx-closing-bracket-location": ["error", "line-aligned"],
@@ -41,6 +36,8 @@ export const STYLISTIC: Config = {
 
         "@stylistic/jsx-quotes": ["error", "prefer-double"],
         "@stylistic/jsx-self-closing-comp": "error",
+        "@stylistic/jsx-shorthand-boolean": "error",
+        "@stylistic/jsx-shorthand-fragment": "off",
         "@stylistic/jsx-tag-spacing": [
             "error",
             {

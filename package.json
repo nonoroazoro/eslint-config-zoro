@@ -2,23 +2,6 @@
     "name": "eslint-config-zoro",
     "version": "9.3.1",
     "description": "A fully customized ESLint configuration based on the default ESLint, React and TypeScript rules.",
-    "packageManager": "pnpm@12.5.1",
-    "license": "MIT",
-    "type": "module",
-    "exports": {
-        ".": {
-            "types": "./dist/index.d.ts",
-            "default": "./dist/index.js"
-        }
-    },
-    "author": {
-        "name": "nonoroazoro",
-        "email": "xiaochao.k@gmail.com"
-    },
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/nonoroazoro/eslint-config-zoro"
-    },
     "keywords": [
         "config",
         "eslint",
@@ -29,44 +12,57 @@
         "stylistic",
         "typescript"
     ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/nonoroazoro/eslint-config-zoro"
+    },
+    "license": "SEE LICENSE IN LICENSE",
+    "author": {
+        "name": "nonoroazoro",
+        "email": "xiaochao.k@gmail.com"
+    },
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
     "scripts": {
         "prepare": "lefthook install",
-        "prebuild": "npm run test && rimraf dist",
-        "prepublish": "npm run build",
-        "build": "tsc && tsc-alias && npm run lint",
-        "lint": "eslint src/**",
-        "test": "vitest run",
-        "upgradepackages": "ncu -u"
-    },
-    "engines": {
-        "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+        "prebuild": "bun run test && rm -rf dist",
+        "prepublishOnly": "bun run build",
+        "build": "tsc && tsc-alias && bun run lint",
+        "lint": "eslint .",
+        "test": "bun test",
+        "upgradepackages": "bun update --latest '!eslint' '!typescript'"
     },
     "dependencies": {
-        "@stylistic/eslint-plugin": "^5.10.0",
-        "eslint-plugin-perfectionist": "^5.11.1",
-        "globals": "^17.12.0"
+        "@stylistic/eslint-plugin": "^6.1.2",
+        "eslint-plugin-perfectionist": "^5.14.0",
+        "globals": "^17.15.1"
     },
     "devDependencies": {
-        "@types/node": "^26.6.2",
-        "@typescript-eslint/eslint-plugin": "^8.70.0",
-        "@typescript-eslint/parser": "^8.70.0",
-        "dprint": "^0.57.4",
+        "@types/bun": "^1.5.0",
+        "@typescript-eslint/eslint-plugin": "^8.79.0",
+        "@typescript-eslint/parser": "^8.79.0",
+        "dprint": "^0.67.2",
         "eslint": "^9.39.5",
-        "eslint-plugin-n": "^18.3.0",
+        "eslint-plugin-n": "^18.6.0",
         "eslint-plugin-react": "^7.37.5",
         "eslint-plugin-react-hooks": "^7.1.1",
-        "lefthook": "^2.1.14",
-        "npm-check-updates": "^23.1.0",
-        "rimraf": "^6.1.3",
-        "tsc-alias": "^1.9.5",
-        "typescript": "^6.0.3",
-        "vitest": "^5.0.1"
+        "lefthook": "^2.3.3",
+        "tsc-alias": "^1.9.12",
+        "typescript": "^6.0.3"
     },
     "peerDependencies": {
-        "@typescript-eslint/eslint-plugin": ">=8.70.0 <9.0.0",
-        "@typescript-eslint/parser": ">=8.70.0 <9.0.0",
+        "@typescript-eslint/eslint-plugin": ">=8.79.0 <9.0.0",
+        "@typescript-eslint/parser": ">=8.79.0 <9.0.0",
         "eslint": ">=9.39.5 <10.0.0",
-        "eslint-plugin-n": ">=18.3.0 <19.0.0",
+        "eslint-plugin-n": ">=18.6.0 <19.0.0",
         "eslint-plugin-react": ">=7.37.5 <8.0.0",
         "eslint-plugin-react-hooks": ">=7.1.1 <8.0.0"
     },
@@ -87,7 +83,9 @@
             "optional": true
         }
     },
-    "files": [
-        "dist"
+    "packageManager": "bun@1.4.5",
+    "trustedDependencies": [
+        "dprint",
+        "lefthook"
     ]
 }

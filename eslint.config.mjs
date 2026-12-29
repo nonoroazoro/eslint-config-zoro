@@ -3,13 +3,12 @@ import globals from "globals";
 import { defineConfig } from "./dist/index.js";
 
 export default defineConfig({
-    node: true,
     typescript: true,
 
     ignores: ["dist/**"],
     languageOptions: {
         globals: {
-            ...globals.jest
+            ...globals.bunBuiltin
         },
         parserOptions: {
             project: "./tsconfig.eslint.json"

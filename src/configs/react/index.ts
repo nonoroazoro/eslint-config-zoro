@@ -23,8 +23,18 @@ export const REACT_PRESET: Preset = {
                     "react-hooks": await importPackage<Plugin>("eslint-plugin-react-hooks")
                 }
             },
-            STYLISTIC,
-            PERFECTIONIST,
+            {
+                ...STYLISTIC,
+                plugins: {
+                    "@stylistic": await importPackage<Plugin>("@stylistic/eslint-plugin")
+                }
+            },
+            {
+                ...PERFECTIONIST,
+                plugins: {
+                    "perfectionist": await importPackage<Plugin>("eslint-plugin-perfectionist")
+                }
+            },
             {
                 languageOptions: {
                     parserOptions: {

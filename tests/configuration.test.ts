@@ -1,5 +1,5 @@
+import { describe, expect, it } from "bun:test";
 import { ESLint } from "eslint";
-import { describe, expect, it } from "vitest";
 
 import { defineConfig } from "../src";
 
@@ -15,13 +15,18 @@ const CODE_TS_VIOLATION = `import { Config } from "./types";\nconst x: Config = 
 const CODE_TS_INLINE_TYPE_IMPORT = `import { type Config } from "./types";\nconst x: Config = {};\n`;
 const CODE_TS_SEPARATE_TYPE_IMPORT = `import type { Config } from "./types";\nconst x: Config = {};\n`;
 const CODE_TS_FLOATING_PROMISE = `Promise.resolve();\n`;
+const CODE_TS_UNSAFE_CLASS_INSTANCE =
+    `class Box {\n    value = 1;\n}\nconst box: Box = { value: 1 };\nconsole.log(box);\n`;
+const CODE_TS_RESTRICT_COMPARISON = `const a = { x: 1 };\nconst b = { x: 2 };\nconsole.log(a < b);\n`;
 const CODE_VOID_STATEMENT = `void Promise.resolve();\n`;
 const CODE_VOID_EXPRESSION = `const result = void Promise.resolve();\nconsole.log(result);\n`;
+const CODE_LIST_STYLE_VIOLATION = `const items = [ 1, 2 ];\nconsole.log(items);\n`;
 const CODE_UNASSIGNED_VARIABLE = `let value;\nconsole.log(value);\n`;
 const CODE_DROPPED_CAUSE =
     `try {\n    throw new Error("root");\n} catch (error) {\n    throw new Error("wrapped");\n}\n`;
 const CODE_REACT_VIOLATION =
     `const items = [1, 2, 3];\nexport function App() {\n    return <div>{items.map(item => <span>{item}</span>)}</div>;\n}\n`;
+const CODE_REACT_BOOLEAN_SHORTHAND = `export function App() {\n    return <input disabled={true} />;\n}\n`;
 const CODE_NODE_VIOLATION = `import fs from "fs";\nconsole.log(fs);\n`;
 const CODE_NODE_ASSERT = `import assert from "node:assert";\nassert(true);\n`;
 const CODE_REACT_HOOKS_VIOLATION =
@@ -112,6 +117,15 @@ describe("defineConfig", () =>
         {
             const configs = await defineConfig();
             expectHasPlugin(configs, "@stylistic");
+        });
+
+        it("should trigger @stylistic/list-style on invalid bracket spacing", async () =>
+        {
+            const configs = await defineConfig();
+
+            const result = await lint(configs, CODE_LIST_STYLE_VIOLATION, "test.js");
+            expectNoFatalErrors(result);
+            expectRuleTriggered(result, "@stylistic/list-style");
         });
 
         it("should include perfectionist plugin", async () =>
@@ -219,6 +233,24 @@ describe("defineConfig", () =>
             expectRuleTriggered(result, "@typescript-eslint/no-floating-promises");
         });
 
+        it("should reject plain object literals assigned to class instance types", async () =>
+        {
+            const configs = await defineConfig({ typescript: true, ...TS_PARSER_OPTIONS });
+
+            const result = await lint(configs, CODE_TS_UNSAFE_CLASS_INSTANCE, "test.ts");
+            expectNoFatalErrors(result);
+            expectRuleTriggered(result, "@typescript-eslint/no-unsafe-class-instance-assignment");
+        });
+
+        it("should reject relational comparisons on non-primitive objects", async () =>
+        {
+            const configs = await defineConfig({ typescript: true, ...TS_PARSER_OPTIONS });
+
+            const result = await lint(configs, CODE_TS_RESTRICT_COMPARISON, "test.ts");
+            expectNoFatalErrors(result);
+            expectRuleTriggered(result, "@typescript-eslint/restrict-comparison-operands");
+        });
+
         it("should NOT trigger typescript rules without typescript option", async () =>
         {
             const configs = await defineConfig();
@@ -265,6 +297,16 @@ describe("defineConfig", () =>
             const result = await lint(configs, CODE_REACT_VIOLATION, "test.jsx");
             expectNoFatalErrors(result);
             expectRuleTriggered(result, "react/jsx-key");
+        });
+
+        it("should trigger @stylistic/jsx-shorthand-boolean instead of react/jsx-boolean-value", async () =>
+        {
+            const configs = await defineConfig(REACT_OPTIONS);
+
+            const result = await lint(configs, CODE_REACT_BOOLEAN_SHORTHAND, "test.jsx");
+            expectNoFatalErrors(result);
+            expectRuleTriggered(result, "@stylistic/jsx-shorthand-boolean");
+            expectRuleNotTriggered(result, "react/jsx-boolean-value");
         });
 
         it("should trigger react-hooks/rules-of-hooks on conditional hook", async () =>

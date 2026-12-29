@@ -12,6 +12,7 @@ export const PERFECTIONIST: Config = {
         "perfectionist/sort-array-includes": "off",
         "perfectionist/sort-arrays": "off",
         "perfectionist/sort-classes": "off",
+        "perfectionist/sort-constructor-parameters": "off",
         "perfectionist/sort-decorators": "off",
         "perfectionist/sort-enums": ["error", { "ignoreCase": false, "partitionByNewLine": true }],
         "perfectionist/sort-export-attributes": ["error", { "ignoreCase": false }],
